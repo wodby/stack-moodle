@@ -9,7 +9,9 @@ composition for Moodle.
 
 ## Stack contract
 
+- [Moodle stack on Wodby](https://wodby.com/stacks/moodle)
 - [Browse Wodby application stacks](https://wodby.com/stacks)
+- [Moodle stack guide](https://wodby.com/docs/2.0/stacks/catalog/moodle/)
 - [Wodby stack documentation](https://wodby.com/docs/2.0/stacks/)
 - [Stack manifest reference](https://wodby.com/docs/2.0/stacks/template/)
 
@@ -18,7 +20,7 @@ composition for Moodle.
 - [Moodle service](https://github.com/wodby/service-moodle)
 - [Nginx (Moodle) service](https://github.com/wodby/service-moodle-nginx)
 - [MariaDB service](https://github.com/wodby/service-mariadb)
-- [NFS provisioner service](https://github.com/wodby/service-nfs-provisioner)
+- [Ganesha NFS provisioner service](https://github.com/wodby/service-nfs-provisioner)
 - [OpenSMTPD service](https://github.com/wodby/service-opensmtpd)
 - [Valkey service](https://github.com/wodby/service-valkey)
 
@@ -26,9 +28,9 @@ composition for Moodle.
 
 | Component / service | Default configuration |
 | --- | --- |
-| Moodle<br>`moodle` | required; enabled by default; derivatives: `cron`; volumes: `moodledata` 20 GB; links: `db` → `mariadb`, `moodledata` → `moodledata-nfs`, `sendmail` → `opensmtpd`, `redis` → `valkey` |
+| Moodle<br>`moodle` | required; enabled by default; volumes: `moodledata` 20 GB; links: `db` → `mariadb`, `moodledata` → `moodledata-nfs`, `sendmail` → `opensmtpd`, `redis` → `valkey` |
 | Nginx<br>`nginx` | required; enabled by default; links: `backend` → `moodle` |
-| MariaDB<br>`mariadb` | optional; enabled by default; versions: `12.3`, `11.8` (default), `11.4`; volumes: `data` 10 GB |
+| MariaDB<br>`mariadb` | optional; enabled by default; volumes: `data` 10 GB |
 | Moodle data NFS storage<br>`moodledata-nfs` | optional; enabled by default; volumes: `data` 25 GB |
 | OpenSMTPD<br>`opensmtpd` | optional; enabled by default |
 | Valkey<br>`valkey` | optional; disabled by default |
